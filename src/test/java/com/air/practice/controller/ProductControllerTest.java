@@ -1,5 +1,7 @@
 package com.air.practice.controller;
 
+import java.math.BigDecimal;
+
 import com.air.practice.dto.ProductCategory;
 import com.air.practice.dto.products.ProductCreateRequest;
 import com.air.practice.dto.products.ProductResponse;
@@ -63,7 +65,7 @@ class ProductControllerTest {
                 productId,
                 "Test Product",
                 "Test Description",
-                99.99f,
+                new BigDecimal("99.99"),
                 10,
                 ProductCategory.ELECTRONICS
         );
@@ -94,8 +96,8 @@ class ProductControllerTest {
 
     @Test
     void getProducts_shouldReturnAllProducts() throws Exception {
-        ProductResponse product1 = new ProductResponse(UUID.randomUUID(), "Product 1", "Description 1", 49.99f, 5, ProductCategory.CLOTHING);
-        ProductResponse product2 = new ProductResponse(UUID.randomUUID(), "Product 2", "Description 2", 29.99f, 20, ProductCategory.OTHER);
+        ProductResponse product1 = new ProductResponse(UUID.randomUUID(), "Product 1", "Description 1", new BigDecimal("49.99"), 5, ProductCategory.CLOTHING);
+        ProductResponse product2 = new ProductResponse(UUID.randomUUID(), "Product 2", "Description 2", new BigDecimal("29.99"), 20, ProductCategory.OTHER);
 
         when(productService.getProducts()).thenReturn(List.of(product1, product2));
 
@@ -117,7 +119,7 @@ class ProductControllerTest {
                 productId,
                 "Test Product",
                 "Test Description",
-                99.99f,
+                new BigDecimal("99.99"),
                 10,
                 ProductCategory.ELECTRONICS
         );
@@ -154,7 +156,7 @@ class ProductControllerTest {
                 productId,
                 "Updated Product",
                 "Updated Description",
-                79.99f,
+                new BigDecimal("79.99"),
                 15,
                 ProductCategory.OTHER
         );
@@ -213,7 +215,7 @@ class ProductControllerTest {
                 productId,
                 "Test Product",
                 "Test Description",
-                99.99f,
+                new BigDecimal("99.99"),
                 50,
                 ProductCategory.ELECTRONICS
         );

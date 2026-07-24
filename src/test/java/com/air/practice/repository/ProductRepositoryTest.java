@@ -1,5 +1,7 @@
 package com.air.practice.repository;
 
+import java.math.BigDecimal;
+
 import com.air.practice.dto.ProductCategory;
 import com.air.practice.entity.Product;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,7 +36,7 @@ class ProductRepositoryTest {
                 .id(productId)
                 .name("Test Product")
                 .description("Test Description")
-                .price(99.99f)
+                .price(new BigDecimal("99.99"))
                 .stock(10)
                 .category(ProductCategory.ELECTRONICS)
                 .build();
@@ -57,7 +59,7 @@ class ProductRepositoryTest {
                 .id(UUID.randomUUID())
                 .name("Another Electronics")
                 .description("Another Description")
-                .price(49.99f)
+                .price(new BigDecimal("49.99"))
                 .stock(5)
                 .category(ProductCategory.ELECTRONICS)
                 .build();
@@ -98,7 +100,7 @@ class ProductRepositoryTest {
                 .id(UUID.randomUUID())
                 .name("Low Stock Product")
                 .description("Description")
-                .price(29.99f)
+                .price(new BigDecimal("29.99"))
                 .stock(2)
                 .category(ProductCategory.CLOTHING)
                 .build();

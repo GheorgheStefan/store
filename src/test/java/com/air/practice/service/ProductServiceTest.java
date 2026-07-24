@@ -1,5 +1,7 @@
 package com.air.practice.service;
 
+import java.math.BigDecimal;
+
 import com.air.practice.dto.ProductCategory;
 import com.air.practice.dto.products.ProductCreateRequest;
 import com.air.practice.dto.products.ProductResponse;
@@ -49,7 +51,7 @@ class ProductServiceTest {
                 .id(productId)
                 .name("Test Product")
                 .description("Test Description")
-                .price(99.99f)
+                .price(new BigDecimal("99.99"))
                 .stock(10)
                 .category(ProductCategory.ELECTRONICS)
                 .build();
@@ -57,8 +59,8 @@ class ProductServiceTest {
 
     @Test
     void createProduct_shouldReturnProductResponse_whenProductIsValid() {
-        var request = new ProductCreateRequest("New Product", "Description", 49.99f, 5, ProductCategory.ELECTRONICS);
-        var response = new ProductResponse(productId, "New Product", "Description", 49.99f, 5, ProductCategory.ELECTRONICS);
+        var request = new ProductCreateRequest("New Product", "Description", new BigDecimal("49.99"), 5, ProductCategory.ELECTRONICS);
+        var response = new ProductResponse(productId, "New Product", "Description", new BigDecimal("49.99"), 5, ProductCategory.ELECTRONICS);
 
         when(productMapper.toEntity(request)).thenReturn(product);
         when(productRepository.save(product)).thenReturn(product);
@@ -78,13 +80,13 @@ class ProductServiceTest {
                 .id(UUID.randomUUID())
                 .name("Product 2")
                 .description("Description 2")
-                .price(29.99f)
+                .price(new BigDecimal("29.99"))
                 .stock(20)
                 .category(ProductCategory.CLOTHING)
                 .build();
 
-        var response1 = new ProductResponse(product.getId(), "Test Product", "Test Description", 99.99f, 10, ProductCategory.ELECTRONICS);
-        var response2 = new ProductResponse(product2.getId(), "Product 2", "Description 2", 29.99f, 20, ProductCategory.CLOTHING);
+        var response1 = new ProductResponse(product.getId(), "Test Product", "Test Description", new BigDecimal("99.99"), 10, ProductCategory.ELECTRONICS);
+        var response2 = new ProductResponse(product2.getId(), "Product 2", "Description 2", new BigDecimal("29.99"), 20, ProductCategory.CLOTHING);
 
         when(productRepository.findAll()).thenReturn(List.of(product, product2));
         when(productMapper.toResponse(product)).thenReturn(response1);
@@ -100,7 +102,7 @@ class ProductServiceTest {
 
     @Test
     void getProduct_shouldReturnProductResponse_whenProductExists() {
-        var response = new ProductResponse(productId, "Test Product", "Test Description", 99.99f, 10, ProductCategory.ELECTRONICS);
+        var response = new ProductResponse(productId, "Test Product", "Test Description", new BigDecimal("99.99"), 10, ProductCategory.ELECTRONICS);
 
         when(productRepository.findById(productId)).thenReturn(Optional.of(product));
         when(productMapper.toResponse(product)).thenReturn(response);
@@ -124,16 +126,16 @@ class ProductServiceTest {
 
     @Test
     void updateProduct_shouldReturnUpdatedProductResponse_whenProductExists() {
-        var updateRequest = new ProductUpdateRequest("Updated Name", "Updated Description", 79.99f, 15, ProductCategory.OTHER);
+        var updateRequest = new ProductUpdateRequest("Updated Name", "Updated Description", new BigDecimal("79.99"), 15, ProductCategory.OTHER);
         var updatedProduct = Product.builder()
                 .id(productId)
                 .name("Updated Name")
                 .description("Updated Description")
-                .price(79.99f)
+                .price(new BigDecimal("79.99"))
                 .stock(15)
                 .category(ProductCategory.OTHER)
                 .build();
-        var response = new ProductResponse(productId, "Updated Name", "Updated Description", 79.99f, 15, ProductCategory.OTHER);
+        var response = new ProductResponse(productId, "Updated Name", "Updated Description", new BigDecimal("79.99"), 15, ProductCategory.OTHER);
 
         when(productRepository.findById(productId)).thenReturn(Optional.of(product));
         when(productRepository.save(product)).thenReturn(updatedProduct);
@@ -150,7 +152,7 @@ class ProductServiceTest {
 
     @Test
     void updateProduct_shouldThrowWhenProductNotFound() {
-        var updateRequest = new ProductUpdateRequest("Updated Name", "Updated Description", 79.99f, 15, ProductCategory.OTHER);
+        var updateRequest = new ProductUpdateRequest("Updated Name", "Updated Description", new BigDecimal("79.99"), 15, ProductCategory.OTHER);
         when(productRepository.findById(productId)).thenReturn(Optional.empty());
 
         assertThrows(ProductNotFoundException.class, () -> productService.updateProduct(productId, updateRequest));
@@ -167,11 +169,11 @@ class ProductServiceTest {
                 .id(productId)
                 .name("Test Product")
                 .description("Test Description")
-                .price(99.99f)
+                .price(new BigDecimal("99.99"))
                 .stock(50)
                 .category(ProductCategory.ELECTRONICS)
                 .build();
-        var response = new ProductResponse(productId, "Test Product", "Test Description", 99.99f, 50, ProductCategory.ELECTRONICS);
+        var response = new ProductResponse(productId, "Test Product", "Test Description", new BigDecimal("99.99"), 50, ProductCategory.ELECTRONICS);
 
         when(productRepository.findById(productId)).thenReturn(Optional.of(product));
         when(productRepository.save(product)).thenReturn(updatedProduct);

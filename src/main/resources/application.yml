@@ -7,7 +7,7 @@ spring:
 
     jpa:
         hibernate:
-            ddl-auto: create-drop
+            ddl-auto: validate
 
     flyway:
         enabled: true
@@ -31,3 +31,13 @@ springdoc:
         operations-sorter: method
         tags-sorter: alpha
     show-actuator: false
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+    endpoint:
+        health:
+            show-details: always
+            show-components: always
