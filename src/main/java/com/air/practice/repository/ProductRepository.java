@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.UUID;
 
-@Component
 public interface ProductRepository extends JpaRepository<Product, UUID> {
 
     List<Product> findByCategory(ProductCategory category);

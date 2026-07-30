@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 import java.util.UUID;
 
-@Component
 public interface UserRepository extends JpaRepository<User, UUID> {
 
     @Query(

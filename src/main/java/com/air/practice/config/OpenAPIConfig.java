@@ -37,3 +37,4 @@ public class OpenAPIConfig {
                                         .description("Enter JWT token (obtained from /users/login endpoint)")));
     }
 }
+
